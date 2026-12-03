@@ -1,0 +1,11 @@
+{
+  "name":"local-localdream","version":"0.5.0","private":true,"type":"module","main":"lib/index.js",
+  "dsh":{"bundle":{"patch":"./cordis.patch.yml"}},
+  "engines":{"dsh":">=0.2.1-rc.2 <0.3.0-0"},
+  "dshGo":{"v":1,"title":"Local Dream","icon":"image","contributes":{
+    "composer.actions":[{"id":"dream-open","label":"本地画室","icon":"image","effect":{"type":"insert","text":"请用 localdream_control 工具在本地画室出图，流程：\n1. connect 连接控制端（默认本机 127.0.0.1:8808），再用 models 查看可用模型；未加载时和我确认模型与分辨率（512/768/1024）后 load，并确认 status 为 running。\n2. 先用 reference 动作查提示词手册选标签（手册需自备，见 reference/README.md；未安装时直接用通用标签），把我的画面描述整理成英文标签式正向提示词（≤160 字符，如 masterpiece, best quality, …）和负向提示词（≤60 字符，可参考手册 Neg 节）；参数默认 steps 20、cfg 7、seed -1，我有要求就按我说的。\n3. generate 启动后用 wait 等待完成（不要循环查询 job），拿到 image_path 后用 read_image 查看，并在回复里用 ![描述](<路径>) 展示图片。\n4. 出错时按 message 给我一句话处理建议（如受控模式未开、模型未加载），不要反复重试。\n我的画面描述："}},{"id":"nightmare-open","label":"Nightmare","icon":"image","effect":{"type":"insert","text":"请用 nightmare_control 工具在 Nightmare 画室出图（与本地画室 Local Dream 相互独立）：\n1. connect 连接（默认本机 127.0.0.1:8820；令牌已存面板配置，若报 401 向我要令牌）。\n2. flows 查看工作流（txt2img 文生图、img2img、inpaint、upscale、remove_bg、t2v 文生视频等）；models 确认已装模型，为空就提醒我先在 Nightmare App 里安装。\n3. run 传 flow 与 prompt（留空用配方默认），还可传 steps/cfg/seed/width/height/denoise/scheduler/sampler/batch 覆盖配方参数；其他参数名先用 recipe 查节点，再经 overrides 或 node_overrides 传入；同步等待结果，结果会报告覆盖命中/未命中；拿到 image_path 后用 read_image 查看，并在回复里用 ![描述](<路径>) 展示。\n4. 出错时按 message 给我一句话建议，不要反复重试。\n我的画面描述："}}],
+    "composer.tools":[{"id":"dream-tool","label":"本地画室","icon":"palette","panel":"dream-panel"},{"id":"nightmare-tool","label":"噩梦画室","icon":"image","panel":"nightmare-panel"}],
+    "panels":[{"id":"dream-panel","title":"Local Dream 画室","icon":"palette","placement":["session.tab","features","chat.panel"]},{"id":"nightmare-panel","title":"Nightmare 画室","icon":"image","placement":["session.tab","features","chat.panel"]}],
+    "composer.strip":[{"id":"dream-status","icon":"image","panel":"dream-panel"}]
+  }}
+}

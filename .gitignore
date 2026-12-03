@@ -1,0 +1,10 @@
+# 本机运行配置：由面板/工具自动生成，含地址与令牌，绝不入库
+connection.json
+nightmare.json
+
+# 提示词手册：第三方版权内容，需自备，不随仓库分发
+reference/sd-prompt-handbook.md
+reference/*.docx
+
+node_modules/
+*.log
